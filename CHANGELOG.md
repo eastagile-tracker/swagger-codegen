@@ -1,6 +1,11 @@
 Change Log
 ==========
 
+## Unreleased
+
+### Added:
+- Typed DSL for additional properties (`additionalProperties { }`) as an alternative to `Map` configuration
+
 ## 2.3.3 (2025-01-13)
 
 - Add Gradle configuration cache support

@@ -1,5 +1,6 @@
 package cz.eman.swagger.codegen
 
+import org.gradle.api.Action
 import org.openapitools.codegen.config.CodegenConfigurator
 
 /**
@@ -67,5 +68,15 @@ open class SwaggerCodeGenConfig : CodegenConfigurator() {
             additionalPropertiesValue.putAll(this)
         }
         return super.setAdditionalProperties(additionalProperties)
+    }
+
+    /**
+     * Sets additional properties using typed [AdditionalProperties]. Properties set here are added to the ones already
+     * set (also by [setAdditionalProperties]) and replace those with the same name.
+     *
+     * @param action configuring [AdditionalProperties]
+     */
+    fun additionalProperties(action: Action<in AdditionalProperties>) {
+        setAdditionalProperties((additionalPropertiesValue + AdditionalProperties.from(action)).toMutableMap())
     }
 }

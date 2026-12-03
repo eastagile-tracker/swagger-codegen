@@ -1,5 +1,7 @@
 package cz.eman.swagger.codegen
 
+import org.gradle.api.Action
+
 /**
  * Configuration of generator task. Contains additional configuration for generator and allows multiple apis to be
  * generated.
@@ -18,4 +20,16 @@ data class SwaggerCodeGenTaskConfig(
     var outputFolderName: String? = null,
     var library: String? = null,
     var additionalProperties: Map<String, Any>? = null
-)
+) {
+
+    /**
+     * Sets additional properties of this task using typed [AdditionalProperties]. Properties set here are added to
+     * [additionalProperties] and replace those with the same name.
+     *
+     * @param action configuring [AdditionalProperties]
+     * @return this [SwaggerCodeGenTaskConfig]
+     */
+    fun additionalProperties(action: Action<in AdditionalProperties>): SwaggerCodeGenTaskConfig = apply {
+        additionalProperties = additionalProperties.orEmpty() + AdditionalProperties.from(action)
+    }
+}

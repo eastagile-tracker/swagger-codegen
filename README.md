@@ -132,6 +132,36 @@ implementation("com.squareup.moshi:moshi-kotlin:1.15.0")
 implementation("com.squareup.moshi:moshi-adapters:1.15.0")
 ```
 
+##### 3.2 Typed additional properties
+Additional properties can also be set with a typed DSL instead of a `Map`. Values like `dateLibrary` or
+`enumPropertyNaming` are enums, so an unsupported value fails the build script instead of being silently ignored by the
+generator. Options without a typed property can be set using `property(name, value)`.
+```Kotlin
+import cz.eman.swagger.codegen.DateLibrary
+import cz.eman.swagger.codegen.EnumPropertyNaming
+
+configure<SwaggerCodeGenConfig> {
+    ...
+    additionalProperties {
+        dateLibrary = DateLibrary.STRING
+        enumPropertyNaming = EnumPropertyNaming.UPPERCASE
+        modelNameSuffix = "Dto"
+        generateInfrastructure = false
+        removeOperationParams = listOf("X-Access-Token", "Accept-Language")
+        property("serializationLibrary", "moshi")
+    }
+
+    configs = listOf(
+        SwaggerCodeGenTaskConfig("first.yaml", "first").additionalProperties {
+            dateLibrary = DateLibrary.JAVA8
+            apiPackage = "cz.mypackage.first.service"
+        }
+    )
+}
+```
+Properties set by the DSL are added to the ones set by `setAdditionalProperties` (or to the task `Map`) and replace
+those with the same name, so both ways can be combined. Task properties override global ones for that task only.
+
 ### Release Process
 
 1. Update version in `gradle.properties`
